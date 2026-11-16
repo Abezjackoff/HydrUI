@@ -1,0 +1,17 @@
+[project]
+name = "hydrui"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "flask==3.1.0",
+    "matplotlib",
+    "numpy",
+    "scipy==1.18.1",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["app", "hydraulics"]

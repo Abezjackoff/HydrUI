@@ -2,6 +2,7 @@ from flask import Flask, render_template, redirect, url_for, request, jsonify, m
 import secrets
 import json
 from hydraulics.diagram_handler import run_solver
+import argparse
 
 app = Flask(__name__)
 app.debug = False
@@ -44,5 +45,10 @@ def solve():
                         'diagram': session.get('diagram'),
                         'result': session.get('result')})
 
+
 if __name__ == '__main__':
-    app.run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", type=str)
+    parser.add_argument("--port", type=int)
+    args = parser.parse_args()
+    app.run(host=args.host, port=args.port)
