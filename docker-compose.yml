@@ -1,0 +1,6 @@
+services:
+  app:
+    image: hydrui
+    container_name: hydrui_app
+    ports:
+      - "5000:5000"
